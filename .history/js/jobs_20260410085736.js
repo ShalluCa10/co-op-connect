@@ -1,0 +1,83 @@
+import { jobs } from './data.js';
+
+const provinceFilter = document.getElementById('provinceFilter');
+const stackFilter = document.getElementById('stackFilter');
+const clearFilters = document.getElementById('clearFilters');
+const jobList = document.getElementById('jobList');
+
+const getProvinceOptions = () => {
+  return [...new Set(jobs.map((job) => job.location.split(', ')[1]))].sort();
+};
+
+const getStackOptions = () => {
+  return [...new Set(jobs.flatMap((job) => job.stack))].sort();
+};
+
+const renderOptions = (selectElement, values) => {
+  values.forEach((value) => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
+    selectElement.appendChild(option);
+  });
+};
+
+const filterJobs = () => {
+  const selectedProvince = provinceFilter.value;
+  const selectedStack = stackFilter.value;
+
+  return jobs.filter((job) => {
+    const matchesProvince = selectedProvince ? job.location.includes(selectedProvince) : true;
+    const matchesStack = selectedStack ? job.stack.includes(selectedStack) : true;
+
+    return matchesProvince && matchesStack;
+  });
+};
+
+const renderJobCards = (filteredJobs) => {
+  jobList.innerHTML = '';
+
+  if (!filteredJobs.length) {
+    jobList.innerHTML = '<p class="empty-state">No jobs match the selected filters.</p>';
+    return;
+  }
+
+  filteredJobs.forEach((job) => {
+    const card = document.createElement('article');
+    card.className = 'job-card';
+    card.innerHTML = `
+      <div class="job-card-header">
+        <div>
+          <h2>${job.title}</h2>
+          <p class="job-company">${job.company}</p>
+        </div>
+        <span class="job-type">${job.type}</span>
+      </div>
+      <p class="job-location">${job.location}</p>
+      <div class="job-stack">${job.stack.map((tech) => `<span>${tech}</span>`).join('')}</div>
+    `;
+
+    jobList.appendChild(card);
+  });
+};
+
+const updateJobList = () => {
+  const filtered = filterJobs();
+  renderJobCards(filtered);
+};
+
+const resetFilters = () => {
+  provinceFilter.value = '';
+  stackFilter.value = '';
+  updateJobList();
+};
+
+if (provinceFilter && stackFilter && jobList) {
+  renderOptions(provinceFilter, getProvinceOptions());
+  renderOptions(stackFilter, getStackOptions());
+  updateJobList();
+
+  provinceFilter.addEventListener('change', updateJobList);
+  stackFilter.addEventListener('change', updateJobList);
+  clearFilters.addEventListener('click', resetFilters);
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Co-op Connect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Co-op Connect home">Co-op Connect</a>
+      <button class="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle main navigation">
+        <span class="hamburger"></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav role="navigation" aria-label="Primary navigation">
+        <ul id="primary-navigation" class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Jobs</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="post-job.html">Post Job</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard-page">
+    <div class="container dashboard-grid">
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <p class="eyebrow">Saved Jobs</p>
+          <h1>Your saved roles</h1>
+        </div>
+        <div id="savedJobsList" class="dashboard-list" aria-live="polite"></div>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <p class="eyebrow">Application Status</p>
+          <h1>Track your progress</h1>
+        </div>
+        <div id="appliedJobsList" class="dashboard-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

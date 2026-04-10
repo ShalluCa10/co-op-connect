@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co-op Connect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Co-op Connect home">Co-op Connect</a>
+      <button class="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle main navigation">
+        <span class="hamburger"></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav role="navigation" aria-label="Primary navigation">
+        <ul id="primary-navigation" class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Jobs</a></li>
+          <li><a href="post-job.html">Post Job</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-content hero-banner">
+        <h1>Find Your IT Co-op in Canada</h1>
+        <p>Search featured roles from employers hiring in technology, development, and digital teams across Canada.</p>
+        <form class="hero-search" action="jobs.html" method="get">
+          <label class="sr-only" for="searchQuery">Search jobs</label>
+          <input id="searchQuery" name="q" type="search" placeholder="Search by role, company, or location" />
+          <button class="button" type="submit">Search jobs</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Featured Co-op Positions</p>
+          <h2>Top roles for IT students</h2>
+        </div>
+        <div id="featuredJobs" class="featured-job-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

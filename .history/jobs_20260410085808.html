@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobs | Co-op Connect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Co-op Connect home">Co-op Connect</a>
+      <button class="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle main navigation">
+        <span class="hamburger"></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav role="navigation" aria-label="Primary navigation">
+        <ul id="primary-navigation" class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Jobs</a></li>
+          <li><a href="post-job.html">Post Job</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="jobs-page">
+    <div class="container">
+      <section class="jobs-hero">
+        <h1>Find co-op jobs by province and tech stack</h1>
+        <p>Use the filters below to narrow the list to the province and skills that match your career goals.</p>
+      </section>
+
+      <section class="job-filters">
+        <div class="filter-group">
+          <label for="provinceFilter">Province</label>
+          <select id="provinceFilter">
+            <option value="">All provinces</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="stackFilter">Tech stack</label>
+          <select id="stackFilter">
+            <option value="">All stacks</option>
+          </select>
+        </div>
+
+        <button id="clearFilters" type="button" class="button outline">Clear filters</button>
+      </section>
+
+      <section id="jobList" class="job-list" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <script type="module" src="js/jobs.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
